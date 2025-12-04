@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assy Cosmetics - Tu rostro, tu mejor lienzo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe6f2;
+            color: #5a3e5c;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo con brillos dorados */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 1px, transparent 2px),
+                radial-gradient(circle at 60% 70%, rgba(255, 215, 0, 0.1) 1px, transparent 2px),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.2) 1px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 1px, transparent 2px),
+                radial-gradient(circle at 10% 90%, rgba(255, 215, 0, 0.15) 1px, transparent 2px);
+            background-size: 300px 300px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.95) 0%, rgba(255, 105, 180, 0.95) 100%);
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            color: #ffd700;
+            margin-top: 5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-main i {
+            color: #ffd700;
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sección hero */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(45deg, rgba(255, 182, 193, 0.3), rgba(255, 105, 180, 0.2));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: glitter 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes glitter {
+            0% { transform: rotate(0deg) translateX(0); }
+            100% { transform: rotate(360deg) translateX(0); }
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            color: #d1478c;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slogan {
+            font-size: 1.8rem;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #7a4d7c;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            color: #8b2252;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.6);
+            color: #5a0f2d;
+        }
+
+        /* Sección productos */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d1478c;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 30px 0 80px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+        }
+
+        .product-img-container {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background-color: #fff5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(255, 215, 0, 0.9);
+            color: #8b2252;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .upload-btn:hover {
+            background-color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .default-img-placeholder {
+            color: #ffb6c1;
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: #d1478c;
+            margin-bottom: 8px;
+            min-height: 60px;
+        }
+
+        .product-use {
+            font-size: 0.9rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            font-style: italic;
+            min-height: 40px;
+        }
+
+        .product-price {
+            color: #ff69b4;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .product-price span {
+            color: #ffd700;
+            font-size: 1.5rem;
+        }
+
+        /* Sección referencias */
+        .references {
+            background-color: rgba(255, 182, 193, 0.1);
+            padding: 80px 0;
+        }
+
+        .references-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .reference-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .reference-card:hover {
+            transform: scale(1.05);
+        }
+
+        .reference-video-container {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background-color: #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Video embebido */
+        .reference-video-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Para TikTok mostramos una imagen con enlace */
+        .tiktok-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .tiktok-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+
+        .video-placeholder {
+            color: #d1478c;
+            font-size: 4rem;
+            position: absolute;
+        }
+
+        .video-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(255, 105, 180, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .video-upload-btn:hover {
+            background-color: #ff69b4;
+            transform: scale(1.1);
+        }
+
+        .reference-info {
+            padding: 20px;
+            position: relative;
+        }
+
+        .reference-title {
+            color: #d1478c;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .reference-title-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ffb6c1;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .reference-desc {
+            color: #5a3e5c;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .reference-desc-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ffb6c1;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            resize: vertical;
+            min-height: 60px;
+            display: none;
+        }
+
+        .edit-reference-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 215, 0, 0.8);
+            color: #8b2252;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .edit-reference-btn:hover {
+            background-color: #ffd700;
+        }
+
+        /* Estilo para el display de enlaces */
+        .video-link-display {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #ff69b4;
+        }
+
+        .video-link-display a {
+            color: #ff69b4;
+            text-decoration: none;
+        }
+
+        .video-link-display a:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal para subir imágenes y agregar enlaces */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d1478c;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #d1478c;
+            cursor: pointer;
+        }
+
+        .preview-container {
+            width: 100%;
+            height: 250px;
+            margin-bottom: 20px;
+            border: 2px dashed #ffb6c1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #fff9fb;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .image-preview, .video-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Input para enlaces de video */
+        .video-link-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-link-input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+        }
+
+        .video-info {
+            text-align: center;
+            margin: 10px 0;
+            color: #ff69b4;
+            font-size: 0.9rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #ff69b4, #d1478c);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: #ffd700;
+            width: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #ffd700;
+            color: #d1478c;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* Efectos de brillo dorado adicionales */
+        .gold-shine {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .pink-glow {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        
+        .whatsapp-link {
+            color: #25D366 !important;
+        }
+        
+        .status-message {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status-success {
+            background-color: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+        }
+        
+        .status-error {
+            background-color: rgba(255, 105, 180, 0.1);
+            color: #ff69b4;
+            border: 1px solid rgba(255, 105, 180, 0.3);
+        }
+        
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .slogan {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .logo-main {
+                font-size: 2.2rem;
+            }
+            
+            .products, .references-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .slogan {
+                font-size: 1.3rem;
+            }
+            
+            .products, .references-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-title, .reference-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-main">
+                        <i class="fas fa-star"></i>
+                        Assy
+                    </div>
+                    <div class="logo-sub">cosmetics</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#referencias">Referencias</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Assy Cosmetics</h1>
+            <div class="slogan">Tu rostro, tu mejor lienzo</div>
+            <p>✨ ¿Lista para robar miradas? ✨ Descubre los productos que todas las chicas cool están usando. ¡Haz que cada día sea una oportunidad para brillar y expresar tu estilo único!</p>
+            <a href="#productos" class="btn">¡Quiero mi Look Perfecto! <i class="fas fa-sparkles"></i></a>
+        </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products">
+                <!-- Los productos se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Referencias -->
+    <section class="references" id="referencias">
+        <div class="container">
+            <h2 class="section-title">Referencias</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #7a4d7c;">
+                Mira cómo nuestros clientes usan nuestros productos. ¡Agrega enlaces a tus videos favoritos!
+            </p>
+            <div class="references-list">
+                <!-- Las referencias se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Columna 1 -->
+                <div class="footer-column">
+                    <h3>Assy Cosmetics</h3>
+                    <p>Tu marca de maquillaje favorita. Creemos que cada rostro es una obra de arte y queremos ayudarte a crear la tuya.</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/3881019267" target="_blank" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://instagram.com/ass_cosmetics_ch" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Columna 2 -->
+                <div class="footer-column">
+                    <h3>Explora</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#referencias">Referencias</a></li>
+                        <li><a href="#">Novedades</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 3 -->
+                <div class="footer-column">
+                    <h3>Contáctanos</h3>
+                    <ul class="footer-links">
+                        <li><i class="fab fa-whatsapp"></i> 
+                            <a href="https://wa.me/3881019267" target="_blank" class="whatsapp-link">
+                                WhatsApp: 388-1019267
+                            </a>
+                        </li>
+                        <li><i class="fab fa-instagram"></i> 
+                            <a href="https://instagram.com/ass_cosmetics_ch" target="_blank">
+                                Instagram: @ass_cosmetics_ch
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Assy Cosmetics. Todos los derechos reservados. | Creado con <i class="fas fa-heart" style="color:#ffd700;"></i> para que brilles cada día.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para agregar enlaces de video -->
+    <div class="modal-overlay" id="mediaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Agregar Enlace de Video</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="preview-container" id="previewContainer">
+                <i class="fas fa-image default-img-placeholder" id="placeholderIcon"></i>
+                <img src="" alt="Vista previa" class="image-preview" id="imagePreview" style="display: none;">
+                <video class="video-preview" id="videoPreview" style="display: none;"></video>
+            </div>
+            <div class="video-info" id="videoInfo" style="display: none;">
+                <i class="fas fa-info-circle"></i> Los videos deben tener máximo 1 minuto de duración
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn cancel-btn" id="cancelBtn">Cancelar</button>
+                <button class="modal-btn save-btn" id="saveMediaBtn">Guardar Enlace</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos
+        const productos = [
+            { id: 1, nombre: "Banditas para cabello", precio: 35, uso: "Accesorio práctico y bonito para peinados", descripcion: "Bandas elásticas de alta calidad en varios colores para todo tipo de cabello." },
+            { id: 2, nombre: "Gel de Ceja Belleza Azteca", precio: 55, uso: "Define y fija tus cejas perfectamente", descripcion: "Gel fijador de larga duración para cejas perfectamente definidas todo el día." },
+            { id: 3, nombre: "Gloss Serum PHAT Italia Deluxe", precio: 55, uso: "Labios hidratados con efecto volumizador", descripcion: "Suero labial que hidrata profundamente mientras da volumen natural." },
+            { id: 4, nombre: "Mascara de pestañas Prosa", precio: 60, uso: "Pestañas largas y voluminosas", descripcion: "Máscara de pestañas que alarga y da volumen sin grumos." },
+            { id: 5, nombre: "Gloss Italia Deluxe Brillo", precio: 70, uso: "Labios con brillo intenso y duración prolongada", descripcion: "Brillo labial con efecto espejo y acabado brillante que dura horas." },
+            { id: 6, nombre: "Gloss Italia Deluxe Voluminizador", precio: 70, uso: "Aumenta el volumen de tus labios naturalmente", descripcion: "Gloss con efecto plumping que aumenta el volumen labial al instante." },
+            { id: 7, nombre: "Corrector de Bissu", precio: 74, uso: "Cubre imperfecciones con alta cobertura", descripcion: "Corrector cremoso de alta cobertura para ojeras e imperfecciones." },
+            { id: 8, nombre: "Bálsamo labial llavero Fruity Dose", precio: 74, uso: "Hidratación labial con práctico llavero", descripcion: "Bálsamo labial con aromas frutales y diseño de llavero para llevar siempre contigo." },
+            { id: 9, nombre: "Bote de esponjas (12 pzs)", precio: 75, uso: "Aplicación profesional de base y corrector", descripcion: "Sponges de alta calidad para aplicación perfecta de base de maquillaje." },
+            { id: 10, nombre: "LipOil Pink Up Brillo labial mágico", precio: 75, uso: "Brillo labial con efecto cambiante", descripcion: "Aceite labial con brillo que cambia de color según tu pH personal." },
+            { id: 11, nombre: "Delineador de Ojos Italia Deluxe Eyeliner Dorado", precio: 79, uso: "Delineado perfecto con efecto dorado", descripcion: "Delineador líquido de precisión con pigmentos dorados para un look glamoroso." },
+            { id: 12, nombre: "Pink Up Corrector de Larga Duración, hidrata tono Green", precio: 80, uso: "Neutraliza enrojecimientos y cubre imperfecciones", descripcion: "Corrector verde que neutraliza rojeces mientras hidrata la piel." },
+            { id: 13, nombre: "Tinta Labios y Mejillas Italia Deluxe PHAT", precio: 85, uso: "Color versátil para labios y mejillas", descripcion: "Tinta de larga duración que puedes usar tanto en labios como en mejillas." },
+            { id: 14, nombre: "Primer de Rostro Pink Up Matifica", precio: 110, uso: "Prepara la piel y controla el brillo", descripcion: "Primer matificante que suaviza poros y controla el brillo facial." },
+            { id: 15, nombre: "Rubor Líquido Pink Up", precio: 114, uso: "Color natural y fresco para tus mejillas", descripcion: "Rubor líquido de fácil aplicación que da un toque fresco y natural." },
+            { id: 16, nombre: "Pink Up Polvo Compacto HD Matificante, Pieles Mixtas Color Transparente", precio: 119, uso: "Fijación y control de brillo para pieles mixtas", descripcion: "Polvo compacto HD que matifica sin marcar líneas de expresión." },
+            { id: 17, nombre: "Base de Maquillaje en Crema Baby Cream", precio: 120, uso: "Cobertura suave con acabado natural", descripcion: "Base en crema de textura ligera que unifica el tono con acabado natural." },
+            { id: 18, nombre: "Contorno Líquido Fawless Stay Sculpt Up Beauty Creations", precio: 150, uso: "Define y esculpe tus rasgos faciales", descripcion: "Contorno líquido de fácil difuminado para esculpir pómulos, nariz y mandíbula." },
+            { id: 19, nombre: "Iluminador Flawless Stay Final Finish Baked Beauty Creations", precio: 160, uso: "Brillo celestial para puntos de luz", descripcion: "Iluminador horneado que da un brillo intenso y duradero a pómulos, frente y nariz." }
+        ];
+
+        // ================================================
+        // ¡AQUÍ ESTÁN TUS ENLACES DE TIKTOK YA INTEGRADOS!
+        // ================================================
+        // Datos de referencias (4 videos) CON TUS ENLACES DE TIKTOK
+        const referenciasIniciales = [
+            { 
+                id: 1, 
+                titulo: "Glow para Fotos Perfectas", 
+                descripcion: "Mira cómo nuestros productos ayudan a crear un brillo natural que destaca en cada foto.", 
+                videoUrl: "https://vt.tiktok.com/ZSfcUY4nT/"  // TU VIDEO 1 DE TIKTOK
+            },
+            { 
+                id: 2, 
+                titulo: "Makeup Express para el Día", 
+                descripcion: "Aprende técnicas rápidas para un maquillaje perfecto en minutos con nuestros productos.", 
+                videoUrl: "https://vt.tiktok.com/ZSfcU9sPW/"  // TU VIDEO 2 DE TIKTOK
+            },
+            { 
+                id: 3, 
+                titulo: "Contorno para Principiantes", 
+                descripcion: "Guía paso a paso para esculpir tus rasgos faciales como una profesional.", 
+                videoUrl: "https://vt.tiktok.com/ZSfcUu4jo/"  // TU VIDEO 3 DE TIKTOK
+            },
+            { 
+                id: 4, 
+                titulo: "Tutorial de Labios", 
+                descripcion: "Descubre cómo aplicar nuestros gloss y brillos labiales para un efecto espectacular.", 
+                videoUrl: "https://vt.tiktok.com/ZSfcUaAtj/"  // TU VIDEO 4 DE TIKTOK
+            }
+        ];
+
+        // Variables globales
+        let currentProductId = null;
+        let currentReferenceId = null;
+        let selectedMedia = null;
+        let isVideo = false;
+        let editingReferenceId = null;
+
+        // Crear efectos de brillo dorado dinámicos
+        function createSparkles() {
+            const colors = ['rgba(255, 215, 0, 0.3)', 'rgba(255, 105, 180, 0.2)', 'rgba(255, 182, 193, 0.2)'];
+            
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('gold-shine');
+                
+                const size = Math.random() * 100 + 50;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                
+                const colorIndex = Math.floor(Math.random() * colors.length);
+                sparkle.style.background = `radial-gradient(circle, ${colors[colorIndex]} 0%, transparent 70%)`;
+                
+                sparkle.style.animation = `moveSparkle ${Math.random() * 20 + 10}s linear infinite`;
+                
+                document.body.appendChild(sparkle);
+            }
+        }
+
+        // Sistema simplificado de almacenamiento
+        function saveToStorage(key, data) {
+            try {
+                localStorage.setItem(key, data);
+                console.log(`✅ Guardado exitoso: ${key}`);
+                return true;
+            } catch (e) {
+                console.error("❌ Error al guardar:", e);
+                
+                if (e.name === 'QuotaExceededError') {
+                    try {
+                        // Eliminar algunas imágenes/videos antiguos
+                        for (let i = 1; i <= 5; i++) {
+                            localStorage.removeItem(`assy_product_${i}`);
+                            localStorage.removeItem(`assy_video_${i}`);
+                        }
+                        
+                        localStorage.setItem(key, data);
+                        console.log(`✅ Guardado después de limpiar espacio: ${key}`);
+                        showStatusMessage("Se eliminó contenido antiguo para hacer espacio", "success");
+                        return true;
+                    } catch (e2) {
+                        showStatusMessage("No hay suficiente espacio. Intenta con archivos más pequeños.", "error");
+                        return false;
+                    }
+                }
+                return false;
+            }
+        }
+
+        // Mostrar mensaje de estado
+        function showStatusMessage(message, type = "success") {
+            const existingMessages = document.querySelectorAll('.status-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            
+            document.body.prepend(statusDiv);
+            
+            setTimeout(() => {
+                if (statusDiv.parentNode) {
+                    statusDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Guardar imagen de producto
+        async function saveProductImage(productId, imageData) {
+            const key = `assy_product_${productId}`;
+            const saved = saveToStorage(key, imageData);
+            
+            if (saved) {
+                showStatusMessage("¡Imagen guardada permanentemente!", "success");
+            }
+            
+            return saved;
+        }
+
+        // Guardar enlace de video en localStorage
+        function saveVideoUrl(referenceId, videoUrl) {
+            try {
+                localStorage.setItem(`assy_video_url_${referenceId}`, videoUrl);
+                return true;
+            } catch (e) {
+                console.error("Error al guardar enlace:", e);
+                return false;
+            }
+        }
+
+        // Cargar enlace de video desde localStorage
+        function loadVideoUrl(referenceId) {
+            return localStorage.getItem(`assy_video_url_${referenceId}`);
+        }
+
+        // Guardar datos de referencia (título y descripción)
+        function saveReferenceData(referenceId, titulo, descripcion) {
+            try {
+                const referenceData = JSON.stringify({ titulo, descripcion });
+                localStorage.setItem(`assy_refdata_${referenceId}`, referenceData);
+                return true;
+            } catch (e) {
+                console.error("Error al guardar datos de referencia:", e);
+                return false;
+            }
+        }
+
+        // Cargar datos de referencia
+        function loadReferenceData(referenceId) {
+            const data = localStorage.getItem(`assy_refdata_${referenceId}`);
+            if (data) {
+                return JSON.parse(data);
+            }
+            return null;
+        }
+
+        // Cargar imagen desde localStorage
+        function loadImageFromStorage(productId) {
+            return localStorage.getItem(`assy_product_${productId}`);
+        }
+
+        // Verificar si es un enlace de TikTok
+        function isTikTokUrl(url) {
+            return url && url.includes('tiktok.com');
+        }
+
+        // Verificar si es un enlace de video compatible
+        function isValidVideoUrl(url) {
+            if (!url) return false;
+            
+            // Verificar si es una URL válida
+            try {
+                new URL(url);
+            } catch (e) {
+                return false;
+            }
+            
+            // Aceptar TikTok, YouTube, Vimeo y enlaces directos a videos
+            const validDomains = [
+                'tiktok.com',
+                'youtube.com',
+                'youtu.be',
+                'vimeo.com',
+                '.mp4',
+                '.webm',
+                '.ogg',
+                '.mov'
+            ];
+            
+            return validDomains.some(domain => url.includes(domain));
+        }
+
+        // Generar productos en la página
+        function renderProducts() {
+            const productsContainer = document.querySelector('.products');
+            productsContainer.innerHTML = '';
+            
+            productos.forEach(product => {
+                const imageData = loadImageFromStorage(product.id);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.id = product.id;
+                
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'product-img-container';
+                
+                const img = document.createElement('img');
+                img.className = 'product-img';
+                img.alt = product.nombre;
+                
+                if (imageData) {
+                    img.src = imageData;
+                } else {
+                    // Colores por categoría de producto
+                    if (product.nombre.includes('labial') || product.nombre.includes('Gloss') || product.nombre.includes('Lip')) {
+                        img.style.backgroundColor = '#ffb6c1';
+                    } else if (product.nombre.includes('Ceja') || product.nombre.includes('pestañas') || product.nombre.includes('Delineador')) {
+                        img.style.backgroundColor = '#ffd700';
+                    } else if (product.nombre.includes('Corrector') || product.nombre.includes('Base') || product.nombre.includes('Primer')) {
+                        img.style.backgroundColor = '#fff0f5';
+                    } else {
+                        img.style.backgroundColor = '#ffc0cb';
+                    }
+                    
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'default-img-placeholder';
+                    placeholder.innerHTML = '<i class="fas fa-magic"></i>';
+                    imgContainer.appendChild(placeholder);
+                }
+                
+                imgContainer.appendChild(img);
+                
+                const uploadBtn = document.createElement('button');
+                uploadBtn.className = 'upload-btn';
+                uploadBtn.title = 'Subir imagen';
+                uploadBtn.innerHTML = '<i class="fas fa-camera"></i>';
+                uploadBtn.addEventListener('click', () => openMediaModal('product', product.id));
+                
+                imgContainer.appendChild(uploadBtn);
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'product-content';
+                
+                const title = document.createElement('h3');
+                title.className = 'product-title';
+                title.textContent = product.nombre;
+                
+                const use = document.createElement('div');
+                use.className = 'product-use';
+                use.textContent = product.uso;
+                
+                const price = document.createElement('p');
+                price.className = 'product-price';
+                price.innerHTML = `$${product.precio} <span>✦</span>`;
+                
+                const description = document.createElement('p');
+                description.textContent = product.descripcion;
+                
+                contentDiv.appendChild(title);
+                contentDiv.appendChild(use);
+                contentDiv.appendChild(price);
+                contentDiv.appendChild(description);
+                
+                productCard.appendChild(imgContainer);
+                productCard.appendChild(contentDiv);
+                
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Generar referencias en la página - CON ENLACES DE TIKTOK
+        function renderReferences() {
+            const referencesContainer = document.querySelector('.references-list');
+            referencesContainer.innerHTML = '';
+            
+            referenciasIniciales.forEach(ref => {
+                const videoUrl = loadVideoUrl(ref.id) || ref.videoUrl; // Usa el guardado o el por defecto
+                const savedData = loadReferenceData(ref.id);
+                
+                const titulo = savedData ? savedData.titulo : ref.titulo;
+                const descripcion = savedData ? savedData.descripcion : ref.descripcion;
+                
+                const referenceCard = document.createElement('div');
+                referenceCard.className = 'reference-card';
+                referenceCard.dataset.id = ref.id;
+                
+                const videoContainer = document.createElement('div');
+                videoContainer.className = 'reference-video-container';
+                
+                // Para TikTok, creamos una imagen con enlace (TikTok no permite embedding)
+                if (videoUrl && isTikTokUrl(videoUrl)) {
+                    // Crear un enlace que abra TikTok en nueva pestaña
+                    const tiktokLink = document.createElement('a');
+                    tiktokLink.href = videoUrl;
+                    tiktokLink.target = '_blank';
+                    tiktokLink.style.width = '100%';
+                    tiktokLink.style.height = '100%';
+                    tiktokLink.style.display = 'block';
+                    tiktokLink.style.position = 'relative';
+                    
+                    // Crear imagen de preview para TikTok
+                    const tiktokImg = document.createElement('img');
+                    tiktokImg.className = 'tiktok-preview';
+                    tiktokImg.src = 'https://images.unsplash.com/photo-1611605698323-b1e99cfd37ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                    tiktokImg.alt = titulo;
+                    tiktokImg.style.width = '100%';
+                    tiktokImg.style.height = '100%';
+                    tiktokImg.style.objectFit = 'cover';
+                    
+                    // Crear overlay con icono de TikTok
+                    const overlay = document.createElement('div');
+                    overlay.className = 'tiktok-overlay';
+                    overlay.innerHTML = '<i class="fab fa-tiktok"></i>';
+                    
+                    tiktokLink.appendChild(tiktokImg);
+                    tiktokLink.appendChild(overlay);
+                    videoContainer.appendChild(tiktokLink);
+                    
+                } else if (videoUrl && isValidVideoUrl(videoUrl)) {
+                    // Para otros videos (YouTube, Vimeo, etc.) usar iframe
+                    const videoIframe = document.createElement('iframe');
+                    videoIframe.className = 'reference-video-iframe';
+                    videoIframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    videoIframe.allowFullscreen = true;
+                    
+                    if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+                        // Convertir enlace de YouTube a embed
+                        let videoId = '';
+                        if (videoUrl.includes('youtube.com/watch?v=')) {
+                            videoId = videoUrl.split('v=')[1];
+                            const ampersandPosition = videoId.indexOf('&');
+                            if (ampersandPosition !== -1) {
+                                videoId = videoId.substring(0, ampersandPosition);
+                            }
+                        } else if (videoUrl.includes('youtu.be/')) {
+                            videoId = videoUrl.split('youtu.be/')[1];
+                            const questionMarkPosition = videoId.indexOf('?');
+                            if (questionMarkPosition !== -1) {
+                                videoId = videoId.substring(0, questionMarkPosition);
+                            }
+                        }
+                        if (videoId) {
+                            videoIframe.src = `https://www.youtube.com/embed/${videoId}`;
+                        }
+                    } else if (videoUrl.includes('vimeo.com')) {
+                        // Convertir enlace de Vimeo a embed
+                        const videoId = videoUrl.split('vimeo.com/')[1];
+                        if (videoId) {
+                            videoIframe.src = `https://player.vimeo.com/video/${videoId}`;
+                        }
+                    } else {
+                        videoIframe.src = videoUrl;
+                    }
+                    
+                    videoIframe.style.display = 'block';
+                    videoContainer.appendChild(videoIframe);
+                } else {
+                    // Placeholder si no hay video
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'video-placeholder';
+                    placeholder.innerHTML = '<i class="fas fa-video"></i>';
+                    videoContainer.appendChild(placeholder);
+                }
+                
+                const uploadBtn = document.createElement('button');
+                uploadBtn.className = 'video-upload-btn';
+                uploadBtn.title = 'Cambiar enlace de video';
+                uploadBtn.innerHTML = '<i class="fas fa-link"></i>';
+                uploadBtn.addEventListener('click', () => openVideoLinkModal(ref.id));
+                videoContainer.appendChild(uploadBtn);
+                
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'reference-info';
+                
+                const titleDisplay = document.createElement('h3');
+                titleDisplay.className = 'reference-title';
+                titleDisplay.textContent = titulo;
+                
+                const titleInput = document.createElement('input');
+                titleInput.type = 'text';
+                titleInput.className = 'reference-title-input';
+                titleInput.value = titulo;
+                titleInput.placeholder = 'Título del video';
+                
+                const descDisplay = document.createElement('p');
+                descDisplay.className = 'reference-desc';
+                descDisplay.textContent = descripcion;
+                
+                const descInput = document.createElement('textarea');
+                descInput.className = 'reference-desc-input';
+                descInput.value = descripcion;
+                descInput.placeholder = 'Descripción del video';
+                
+                // Mostrar el enlace actual si existe
+                const linkDisplay = document.createElement('div');
+                linkDisplay.className = 'video-link-display';
+                
+                if (videoUrl) {
+                    const platform = isTikTokUrl(videoUrl) ? 'TikTok' : 'Video';
+                    linkDisplay.innerHTML = `<i class="fas fa-external-link-alt"></i> Enlace de ${platform}: <a href="${videoUrl}" target="_blank" style="color: #ff69b4;">Ver video</a>`;
+                } else {
+                    linkDisplay.innerHTML = '<i class="fas fa-exclamation-circle"></i> No hay enlace de video agregado';
+                }
+                
+                const editBtn = document.createElement('button');
+                editBtn.className = 'edit-reference-btn';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar';
+                editBtn.addEventListener('click', () => {
+                    if (editingReferenceId === ref.id) {
+                        // Guardar cambios
+                        const newTitle = titleInput.value.trim();
+                        const newDesc = descInput.value.trim();
+                        
+                        if (newTitle && newDesc) {
+                            titleDisplay.textContent = newTitle;
+                            descDisplay.textContent = newDesc;
+                            
+                            // Guardar en localStorage
+                            saveReferenceData(ref.id, newTitle, newDesc);
+                            
+                            titleDisplay.style.display = 'block';
+                            descDisplay.style.display = 'block';
+                            titleInput.style.display = 'none';
+                            descInput.style.display = 'none';
+                            editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar';
+                            editingReferenceId = null;
+                            
+                            showStatusMessage("Título y descripción guardados", "success");
+                        } else {
+                            showStatusMessage("Completa tanto el título como la descripción", "error");
+                        }
+                    } else {
+                        // Entrar en modo edición
+                        if (editingReferenceId) {
+                            showStatusMessage("Termina de editar la referencia actual primero", "error");
+                            return;
+                        }
+                        
+                        editingReferenceId = ref.id;
+                        titleDisplay.style.display = 'none';
+                        descDisplay.style.display = 'none';
+                        titleInput.style.display = 'block';
+                        descInput.style.display = 'block';
+                        editBtn.innerHTML = '<i class="fas fa-save"></i> Guardar';
+                    }
+                });
+                
+                infoDiv.appendChild(titleDisplay);
+                infoDiv.appendChild(titleInput);
+                infoDiv.appendChild(descDisplay);
+                infoDiv.appendChild(descInput);
+                infoDiv.appendChild(linkDisplay);
+                infoDiv.appendChild(editBtn);
+                
+                referenceCard.appendChild(videoContainer);
+                referenceCard.appendChild(infoDiv);
+                
+                referencesContainer.appendChild(referenceCard);
+            });
+        }
+
+        // Modal para productos (subir imágenes)
+        function openMediaModal(type, id) {
+            if (type === 'product') {
+                currentProductId = id;
+                currentReferenceId = null;
+                isVideo = false;
+                document.getElementById('modalTitle').textContent = 'Subir Imagen del Producto';
+                document.getElementById('videoInfo').style.display = 'none';
+                
+                // Configurar modal para subir imágenes
+                const previewContainer = document.getElementById('previewContainer');
+                previewContainer.innerHTML = '<i class="fas fa-image default-img-placeholder" id="placeholderIcon"></i><img src="" alt="Vista previa" class="image-preview" id="imagePreview" style="display: none;">';
+                
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.id = 'mediaUpload';
+                fileInput.className = 'file-input';
+                fileInput.accept = 'image/*';
+                fileInput.style.display = 'none';
+                
+                const selectBtn = document.createElement('button');
+                selectBtn.className = 'modal-btn save-btn';
+                selectBtn.textContent = 'Seleccionar Imagen';
+                selectBtn.onclick = () => fileInput.click();
+                
+                const actions = document.querySelector('.modal-actions');
+                actions.innerHTML = '';
+                actions.appendChild(document.getElementById('cancelBtn'));
+                actions.appendChild(selectBtn);
+                actions.appendChild(document.getElementById('saveMediaBtn'));
+                
+                fileInput.onchange = function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            selectedMedia = e.target.result;
+                            const img = document.getElementById('imagePreview');
+                            img.src = selectedMedia;
+                            img.style.display = 'block';
+                            document.getElementById('placeholderIcon').style.display = 'none';
+                            document.getElementById('saveMediaBtn').style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                };
+            }
+            
+            selectedMedia = null;
+            const modal = document.getElementById('mediaModal');
+            modal.style.display = 'flex';
+        }
+
+        // Modal para agregar enlace de video
+        function openVideoLinkModal(referenceId) {
+            currentReferenceId = referenceId;
+            currentProductId = null;
+            
+            const modal = document.getElementById('mediaModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const previewContainer = document.getElementById('previewContainer');
+            
+            // Configurar modal para enlaces
+            modalTitle.textContent = 'Agregar Enlace de Video';
+            
+            // Limpiar y configurar el contenedor
+            previewContainer.innerHTML = '';
+            
+            // Crear input para el enlace
+            const linkInput = document.createElement('input');
+            linkInput.type = 'url';
+            linkInput.id = 'videoLinkInput';
+            linkInput.className = 'video-link-input';
+            linkInput.placeholder = 'Pega aquí el enlace de TikTok, YouTube, Vimeo o video en línea';
+            linkInput.value = loadVideoUrl(referenceId) || referenciasIniciales.find(r => r.id === referenceId)?.videoUrl || '';
+            
+            // Crear mensaje de ayuda
+            const helpText = document.createElement('p');
+            helpText.style.marginTop = '10px';
+            helpText.style.fontSize = '0.85rem';
+            helpText.style.color = '#7a4d7c';
+            helpText.innerHTML = '<i class="fas fa-info-circle"></i> Ejemplos:<br>• TikTok: https://vt.tiktok.com/ZSfcUY4nT/<br>• YouTube: https://youtube.com/watch?v=CODIGO<br>• Vimeo: https://vimeo.com/CODIGO<br>• Videos directos: https://tusitio.com/video.mp4';
+            
+            previewContainer.appendChild(linkInput);
+            previewContainer.appendChild(helpText);
+            
+            // Configurar botones
+            const actions = document.querySelector('.modal-actions');
+            actions.innerHTML = '';
+            actions.appendChild(document.getElementById('cancelBtn'));
+            actions.appendChild(document.getElementById('saveMediaBtn'));
+            
+            modal.style.display = 'flex';
+        }
+
+        // Cerrar modal
+        function closeMediaModal() {
+            const modal = document.getElementById('mediaModal');
+            modal.style.display = 'none';
+            currentProductId = null;
+            currentReferenceId = null;
+            selectedMedia = null;
+            editingReferenceId = null;
+        }
+
+        // Inicializar cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir animación CSS para las partículas
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes moveSparkle {
+                    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+                    100% { transform: rotate(360deg) translateX(0); opacity: 0.7; }
+                }
+                @keyframes sparkleFloat {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-50px) rotate(180deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Crear las partículas
+            createSparkles();
+            
+            // Guardar automáticamente los enlaces de TikTok en localStorage
+            referenciasIniciales.forEach(ref => {
+                if (ref.videoUrl && !loadVideoUrl(ref.id)) {
+                    saveVideoUrl(ref.id, ref.videoUrl);
+                }
+            });
+            
+            // Renderizar productos y referencias
+            renderProducts();
+            renderReferences();
+            
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                showStatusMessage("¡Bienvenida a Assy Cosmetics! Tus videos de TikTok ya están cargados.", "success");
+            }, 1000);
+            
+            // Elementos del modal
+            const modal = document.getElementById('mediaModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const saveMediaBtn = document.getElementById('saveMediaBtn');
+            
+            // Event listeners para el modal
+            closeModalBtn.addEventListener('click', closeMediaModal);
+            cancelBtn.addEventListener('click', closeMediaModal);
+            
+            // Cerrar modal al hacer clic fuera
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeMediaModal();
+                }
+            });
+            
+            // Guardar enlace de video o imagen
+            saveMediaBtn.addEventListener('click', async () => {
+                if (currentProductId && selectedMedia) {
+                    // Guardar imagen de producto
+                    saveMediaBtn.disabled = true;
+                    saveMediaBtn.innerHTML = '<i class="fas fa-spinner loading"></i> Guardando...';
+                    
+                    const saved = await saveProductImage(currentProductId, selectedMedia);
+                    
+                    if (saved) {
+                        // Actualizar la imagen en la página
+                        const productCard = document.querySelector(`.product-card[data-id="${currentProductId}"]`);
+                        if (productCard) {
+                            const img = productCard.querySelector('.product-img');
+                            const placeholder = productCard.querySelector('.default-img-placeholder');
+                            
+                            if (placeholder) {
+                                placeholder.remove();
+                            }
+                            
+                            img.src = selectedMedia;
+                            img.style.backgroundColor = 'transparent';
+                        }
+                    }
+                    
+                    saveMediaBtn.disabled = false;
+                    saveMediaBtn.innerHTML = 'Guardar Permanentemente';
+                    
+                    if (saved) {
+                        closeMediaModal();
+                    }
+                } else if (currentReferenceId) {
+                    // Guardar enlace de video
+                    const linkInput = document.getElementById('videoLinkInput');
+                    const videoUrl = linkInput ? linkInput.value.trim() : '';
+                    
+                    if (!videoUrl) {
+                        showStatusMessage("Por favor, ingresa un enlace de video", "error");
+                        return;
+                    }
+                    
+                    if (!isValidVideoUrl(videoUrl)) {
+                        showStatusMessage("Por favor, ingresa un enlace válido de TikTok, YouTube, Vimeo o video", "error");
+                        return;
+                    }
+                    
+                    // Guardar enlace
+                    const saved = saveVideoUrl(currentReferenceId, videoUrl);
+                    
+                    if (saved) {
+                        showStatusMessage("¡Enlace de video guardado!", "success");
+                        
+                        // Actualizar la referencia en la página
+                        const referenceCard = document.querySelector(`.reference-card[data-id="${currentReferenceId}"]`);
+                        if (referenceCard) {
+                            // Volver a renderizar esta referencia
+                            renderReferences();
+                        }
+                        
+                        closeMediaModal();
+                    } else {
+                        showStatusMessage("Error al guardar el enlace", "error");
+                    }
+                }
+            });
+            
+            // Efecto hover en las tarjetas de producto
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest('.product-card')) {
+                    const card = e.target.closest('.product-card');
+                    const goldShine = document.createElement('div');
+                    goldShine.classList.add('gold-shine');
+                    goldShine.style.width = '150px';
+                    goldShine.style.height = '150px';
+                    goldShine.style.left = `${Math.random() * 80 + 10}%`;
+                    goldShine.style.top = `${Math.random() * 80 + 10}%`;
+                    goldShine.style.opacity = '0.5';
+                    goldShine.style.transition = 'opacity 0.5s ease';
+                    
+                    card.appendChild(goldShine);
+                    
+                    setTimeout(() => {
+                        goldShine.style.opacity = '0';
+                        setTimeout(() => {
+                            if (goldShine.parentNode) {
+                                goldShine.parentNode.removeChild(goldShine);
+                            }
+                        }, 500);
+                    }, 300);
+                }
+            });
+            
+            // Animación para el botón principal
+            const btn = document.querySelector('.btn');
+            if (btn) {
+                btn.addEventListener('mouseenter', function() {
+                    const sparkles = ['✨', '🌟', '⭐', '💫', '⚡'];
+                    for (let i = 0; i < 5; i++) {
+                        const spark = document.createElement('span');
+                        spark.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                        spark.style.position = 'absolute';
+                        spark.style.fontSize = '1.5rem';
+                        spark.style.left = `${Math.random() * 100}%`;
+                        spark.style.top = `${Math.random() * 100}%`;
+                        spark.style.opacity = '0';
+                        spark.style.animation = `sparkleFloat 1s ease-out forwards`;
+                        
+                        this.appendChild(spark);
+                        
+                        setTimeout(() => {
+                            spark.remove();
+                        }, 1000);
+                    }
+                });
+            }
+            
+            // Efecto de desplazamiento suave para los enlaces
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Destacar palabras clave en el texto principal
+            const heroText = document.querySelector('.hero p');
+            if (heroText) {
+                const originalText = heroText.innerHTML;
+                const highlightedText = originalText
+                    .replace(/robar miradas/g, '<span class="highlight">robar miradas</span>')
+                    .replace(/chicas cool/g, '<span class="highlight">chicas cool</span>')
+                    .replace(/brillar/g, '<span class="highlight">brillar</span>')
+                    .replace(/estilo único/g, '<span class="highlight">estilo único</span>');
+                heroText.innerHTML = highlightedText;
+            }
+            
+            // Verificar si hay contenido guardado
+            setTimeout(() => {
+                let hasContent = false;
+                for (let i = 1; i <= 19; i++) {
+                    if (localStorage.getItem(`assy_product_${i}`)) {
+                        hasContent = true;
+                        break;
+                    }
+                }
+                
+                for (let i = 1; i <= 4; i++) {
+                    if (localStorage.getItem(`assy_video_url_${i}`)) {
+                        hasContent = true;
+                        break;
+                    }
+                }
+                
+                if (hasContent) {
+                    showStatusMessage("Contenido cargado desde almacenamiento", "success");
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
